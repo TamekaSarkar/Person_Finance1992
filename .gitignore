@@ -1,0 +1,4 @@
+node_modules/
+finance.db
+__pycache__/
+*.pyc
