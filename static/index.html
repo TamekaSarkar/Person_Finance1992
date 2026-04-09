@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Personal Finance Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Personal Finance Tracker</h1>
+  </header>
+
+  <main>
+
+    <!-- ── Dashboard ────────────────────────────────────────────── -->
+    <section class="card" id="section-dashboard">
+      <div class="dashboard-header">
+        <h2>Monthly Summary</h2>
+        <input id="month-picker" type="month" onchange="loadSummary()" />
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-box income">
+          <div class="summary-label">Income</div>
+          <div class="summary-value" id="sum-income">$0.00</div>
+        </div>
+        <div class="summary-box expense">
+          <div class="summary-label">Expenses</div>
+          <div class="summary-value" id="sum-expenses">$0.00</div>
+        </div>
+        <div class="summary-box balance">
+          <div class="summary-label">Balance</div>
+          <div class="summary-value" id="sum-balance">$0.00</div>
+        </div>
+      </div>
+
+      <!-- Budget strip -->
+      <div id="budget-section" style="margin-top:16px">
+        <div class="budget-row">
+          <span class="budget-meta" id="budget-meta">No budget set</span>
+          <span id="budget-status-badge"></span>
+          <div class="budget-set-form">
+            <input id="budget-input" type="number" min="0" step="0.01" placeholder="Monthly budget ($)" style="width:170px" />
+            <button onclick="saveBudget()">Set</button>
+          </div>
+        </div>
+        <div class="budget-bar-track" id="budget-bar-track" style="display:none">
+          <div class="budget-bar-fill" id="budget-bar-fill"></div>
+        </div>
+      </div>
+
+      <div id="breakdown-section">
+        <h3 style="margin:16px 0 8px">Expense Breakdown</h3>
+        <ul id="breakdown-list"></ul>
+        <p id="breakdown-empty" class="muted" style="display:none">No expenses this month.</p>
+      </div>
+    </section>
+
+    <!-- ── Add Transaction ──────────────────────────────────────── -->
+    <section class="card" id="section-add-transaction">
+      <h2>Add Transaction</h2>
+
+      <div class="form-row">
+        <select id="txn-type" onchange="filterCategoriesByType()">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+
+        <input id="txn-amount" type="number" min="0.01" step="0.01" placeholder="Amount" style="width:120px" />
+
+        <select id="txn-category"></select>
+
+        <input id="txn-date" type="date" />
+
+        <input id="txn-note" type="text" placeholder="Note (optional)" style="flex:1" />
+
+        <button onclick="addTransaction()">Add</button>
+      </div>
+      <p id="txn-error" class="error"></p>
+    </section>
+
+    <!-- ── Transactions Table ────────────────────────────────────── -->
+    <section class="card" id="section-transactions">
+      <h2>Transactions</h2>
+      <table id="txn-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Note</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="txn-body"></tbody>
+      </table>
+      <p id="txn-empty" class="muted" style="display:none">No transactions yet.</p>
+    </section>
+
+    <!-- ── Categories Panel ─────────────────────────────────────── -->
+    <section class="card" id="section-categories">
+      <h2>Categories</h2>
+
+      <div class="category-columns">
+
+        <div>
+          <h3>Expense</h3>
+          <ul id="list-expense-categories"></ul>
+        </div>
+
+        <div>
+          <h3>Income</h3>
+          <ul id="list-income-categories"></ul>
+        </div>
+
+      </div>
+
+      <div class="form-row" id="form-add-category">
+        <input id="cat-name" type="text" placeholder="New category name" />
+        <select id="cat-type">
+          <option value="expense">Expense</option>
+          <option value="income">Income</option>
+        </select>
+        <button onclick="addCategory()">Add</button>
+      </div>
+      <p id="cat-error" class="error"></p>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
